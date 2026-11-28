@@ -78,10 +78,6 @@ CENTER_LEAVE_DIST_M = 0.15 # Distance from center at which the ball counts as mo
 
 OPP_SET_WALL_DIST_M = 2.0 # Blocking distance during an opponent kickoff
 
-# Opponent set plays: retreat threshold and field boundary margin (m).
-OPP_SET_PLAY_CLEARANCE_M = 1.5
-OPP_SET_PLAY_FIELD_MARGIN_M = 0.3
-
 
 # ======================================================================
 # Positioning and avoidance
@@ -138,3 +134,26 @@ PLAN_MAX_OFFSET = math.radians(100)     # Maximum offset from target heading (ra
 # ======================================================================
 
 KICK_TARGET_MARK_SIZE_M = 0.18
+
+
+# ======================================================================
+# S-series: the only strategy numbers
+# ======================================================================
+
+KEEPER_DEEP_X = -6.2            # Keeper x when the ball is at our goal line
+KEEPER_HIGH_X = -4.3            # Keeper x when the ball is at their goal line
+KEEPER_Y_RATIO = 0.38           # Keeper follows this share of the ball's y
+KEEPER_Y_MAX = 1.3
+SUPPORT_LANE_M = 1.2            # Sideways gap when two robots support
+
+DANGER_X = -4.6                 # Near our goal, clear at once
+DANGER_Y = 2.6
+CLEAR_MAX_ANGLE = math.radians(35.0)
+
+RESTART_TOUCH_POWER = 1.5       # Kickoff, throw-in and indirect free kick
+RESTART_HANDOFF_S = 6.0         # Pass the job on if the taker stops closing in
+RESTART_PROGRESS_M = 0.15
+KICKOFF_ANGLE = math.radians(18.0)
+KICKOFF_SPOT_M = 0.7            # Ball beyond this has left the kickoff spot
+KICKOFF_HOLD_X = -0.6           # Stay inside our half until the ball is released
+PENALTY_AREA_MARGIN_M = 0.4     # Stay this far outside their area on their goal kick

@@ -1,6 +1,6 @@
-id = "booster_champion_3v3"
-version = "1.1.0"
-name = { en = "Match", zh = "Match" }
+id = "com.kuumin.c3v3.s1"
+version = "1.0.0"
+name = { en = "Champion S1", zh = "Champion S1" }
 logo = "/res/logo.png"
 description = "3v3 SoccerSim Agent written in Python"
 entry = "src/main.py:SoccerSimAgent"
@@ -8,4 +8,4 @@ debuggable = true
 
 [requirements]
 min_api_level = 10700
-models = ["Booster T1", "Booster K1"]
+models = [ "Booster T1", "Booster K1" ]
