@@ -23,14 +23,15 @@ if (-not (Have git)) {
 }
 
 Step 'Docker Desktop'
-if (-not (Have docker)) {
+if ($env:ASEM_SKIP_DOCKER) { Write-Host 'skipped (ASEM_SKIP_DOCKER)' }
+elseif (-not (Have docker)) {
   winget install -e --id Docker.DockerDesktop --silent --accept-package-agreements --accept-source-agreements
   RefreshPath
   Write-Host 'Docker Desktop was just installed. Reboot if it asks, open Docker Desktop once and accept the terms, then rerun this script.' -ForegroundColor Yellow
   if (-not (Have docker)) { exit 0 }
 }
-docker info *> $null
-if ($LASTEXITCODE -ne 0) {
+if (-not $env:ASEM_SKIP_DOCKER) { docker info *> $null }
+if (-not $env:ASEM_SKIP_DOCKER -and $LASTEXITCODE -ne 0) {
   Write-Host 'Starting Docker Desktop...'
   $dd = "$env:ProgramFiles\Docker\Docker\Docker Desktop.exe"
   if (Test-Path $dd) { Start-Process $dd }
@@ -39,8 +40,8 @@ if ($LASTEXITCODE -ne 0) {
 }
 
 Step "Simulator image ($Image)"
-docker pull $Image
-if ($LASTEXITCODE -ne 0) { Write-Host "Could not pull $Image. Follow Booster's Docker guide in Booster Studio (it may need a login), then rerun." -ForegroundColor Yellow }
+if ($env:ASEM_SKIP_DOCKER) { Write-Host 'skipped' } else { docker pull $Image }
+if (-not $env:ASEM_SKIP_DOCKER -and $LASTEXITCODE -ne 0) { Write-Host "Could not pull $Image. Follow Booster's Docker guide in Booster Studio (it may need a login), then rerun." -ForegroundColor Yellow }
 
 Step 'Bot code'
 if (Test-Path (Join-Path $Dir '.git')) { Write-Host "Already cloned at $Dir" }
@@ -60,6 +61,7 @@ $lnk.Save()
 Step 'Booster Studio'
 $studio = Get-ChildItem "$env:LOCALAPPDATA\Programs","$env:ProgramFiles" -Filter '*Booster*Studio*' -ErrorAction SilentlyContinue | Select-Object -First 1
 if ($studio) { Write-Host "Found: $($studio.FullName)" }
+elseif ($env:ASEM_SKIP_DOCKER) { Write-Host 'skipped' }
 else {
   Write-Host 'Booster Studio is not installed. Opening the download page - install it, sign in, then continue below.' -ForegroundColor Yellow
   Start-Process 'https://studio.booster.tech/'

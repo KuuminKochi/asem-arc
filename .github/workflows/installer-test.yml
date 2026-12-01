@@ -1,0 +1,46 @@
+name: installer-test
+on:
+  workflow_dispatch:
+  push:
+    paths: ['windows/**', 'mac/**', '.github/workflows/installer-test.yml']
+env:
+  ASEM_SKIP_DOCKER: '1'   # runners can't run Docker Desktop; everything else is exercised
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - name: Run the published one-liner
+        shell: powershell
+        run: irm https://raw.githubusercontent.com/KuuminKochi/asem-arc/main/windows/setup.ps1 | iex
+      - name: Check result, update, rollback
+        shell: powershell
+        run: |
+          $d = "$env:USERPROFILE\asem-arc"
+          if (-not (Test-Path "$d\agent.toml")) { throw 'repo not cloned' }
+          if (-not (Test-Path ([Environment]::GetFolderPath('Desktop') + '\Update ASEM bot.lnk'))) { throw 'no shortcut' }
+          Set-Location $d
+          if ((git tag --points-at HEAD) -notcontains 's1') { throw 'not on s1' }
+          git -c user.name=ci -c user.email=ci@x tag s2
+          & .\windows\update.ps1 -List
+          & .\windows\update.ps1
+          if ((git tag --points-at HEAD) -notcontains 's2') { throw 'did not move to s2' }
+          & .\windows\update.ps1 s1
+          & .\windows\ASEM-Update.bat
+  macos:
+    runs-on: macos-latest
+    steps:
+      - name: Run the published one-liner
+        run: /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/KuuminKochi/asem-arc/main/mac/setup.sh)"
+      - name: Check result, update, rollback
+        run: |
+          set -e
+          cd ~/asem-arc
+          test -f agent.toml
+          test -x "$HOME/Desktop/Update ASEM bot.command"
+          git tag --points-at HEAD | grep -qx s1
+          git -c user.name=ci -c user.email=ci@x tag s2
+          bash mac/update.sh --list
+          bash mac/update.sh
+          git tag --points-at HEAD | grep -qx s2
+          bash mac/update.sh s1
+          git tag --points-at HEAD | grep -qx s1

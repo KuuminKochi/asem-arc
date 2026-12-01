@@ -17,8 +17,9 @@ step "Git"
 command -v git >/dev/null && git --version >/dev/null 2>&1 || brew install git
 
 step "Docker Desktop"
-if [ ! -d /Applications/Docker.app ]; then brew install --cask docker || { echo "Docker install failed."; exit 1; }; fi
-if ! docker info >/dev/null 2>&1; then
+if [ -n "$ASEM_SKIP_DOCKER" ]; then echo skipped
+elif [ ! -d /Applications/Docker.app ]; then brew install --cask docker || { echo "Docker install failed."; exit 1; }; fi
+if [ -z "$ASEM_SKIP_DOCKER" ] && ! docker info >/dev/null 2>&1; then
   echo "Starting Docker Desktop (accept its terms/permissions prompts if shown)..."
   open -a Docker
   for i in $(seq 1 60); do sleep 5; docker info >/dev/null 2>&1 && break; done
@@ -26,7 +27,7 @@ if ! docker info >/dev/null 2>&1; then
 fi
 
 step "Simulator image ($IMAGE)"
-docker pull "$IMAGE" || echo "Could not pull $IMAGE. Follow Booster's Docker guide in Booster Studio (it may need a login), then rerun."
+[ -n "$ASEM_SKIP_DOCKER" ] && echo skipped || docker pull "$IMAGE" || echo "Could not pull $IMAGE. Follow Booster's Docker guide in Booster Studio (it may need a login), then rerun."
 
 step "Bot code"
 if [ -d "$DIR/.git" ]; then echo "Already cloned at $DIR"; else git clone "$REPO" "$DIR" || exit 1; fi
@@ -38,7 +39,8 @@ step "Desktop shortcut"
 cp "$DIR/mac/ASEM-Update.command" "$HOME/Desktop/Update ASEM bot.command" && chmod +x "$HOME/Desktop/Update ASEM bot.command"
 
 step "Booster Studio"
-if ls /Applications 2>/dev/null | grep -qi booster; then echo "Found in /Applications"
+if [ -n "$ASEM_SKIP_DOCKER" ]; then echo skipped
+elif ls /Applications 2>/dev/null | grep -qi booster; then echo "Found in /Applications"
 else echo "Booster Studio is not installed. Opening the download page - install it and sign in."; open https://studio.booster.tech/; fi
 
 printf '\n\033[32mDone. Code is in %s\033[0m\n' "$DIR"
