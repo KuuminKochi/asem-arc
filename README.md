@@ -44,5 +44,5 @@ Two things must be ready before 2 Dec, on every laptop that will run the robot:
 - Docker daemon running and the simulator image pulled (do it on campus Wi-Fi, not on a hotspot at the venue).
 - This repo cloned and opened once in Booster Studio, so the environment has finished preparing.
 
-Canonical repo: `http://localhost:3000/kuumin/asem-arc.git` (Forgejo, private). Clone with
-`git clone http://localhost:3000/kuumin/asem-arc.git`.
+Repo: `https://github.com/KuuminKochi/asem-arc.git` (GitHub, public). Clone with
+`git clone https://github.com/KuuminKochi/asem-arc.git`.

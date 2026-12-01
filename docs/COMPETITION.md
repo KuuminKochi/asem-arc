@@ -32,7 +32,7 @@ Plan: **assemble at BME foyer one hour before the listed start** and take the bu
 | Tan Jing Hau | Member — runner |
 | Tan Sze Xian | Member — comms/log |
 | Jiun Wei | Overseer |
-| Dr Wong Wei Ru | Supervisor (016-693 8188) |
+| Dr Wong Wei Ru | Supervisor |
 
 ## Match-day roles
 

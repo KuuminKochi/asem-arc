@@ -7,7 +7,7 @@ Run it on Discord with screen share. One person drives; everyone else has the re
 ## Before the session (10 min, them)
 
 1. Install Docker Desktop / `docker` and [Booster Studio](https://studio.booster.tech/). Start Docker.
-2. `git clone http://localhost:3000/kuumin/asem-arc.git` (or pull latest).
+2. `git clone https://github.com/KuuminKochi/asem-arc.git` (or pull latest).
 3. Open the folder in Booster Studio → let the environment finish preparing → pick **Booster T1**.
 4. If it fails, screenshot the error; don't debug alone.
 
