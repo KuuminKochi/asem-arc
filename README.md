@@ -19,7 +19,6 @@ Watch the yellow phase label and the red teammate markers in the sim; they are t
 
 | File | What |
 |---|---|
-| [`docs/TEACHING.md`](docs/TEACHING.md) | 60-minute session to teach the team the code, with exercises and quiz |
 | [`docs/CODE.md`](docs/CODE.md) | Architecture: phases, roles, params, where to change what |
 | [`docs/COMPETITION.md`](docs/COMPETITION.md) | Robot-track format, schedule, match-day roles and checklist |
 | [`CHANGE.md`](CHANGE.md) | Exactly what S1 adds to the template |
