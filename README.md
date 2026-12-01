@@ -55,3 +55,13 @@ Or the same thing in PowerShell: `irm https://raw.githubusercontent.com/KuuminKo
 Afterwards, double-click **Update ASEM bot** on the Desktop (or `windows\ASEM-Update.bat`) to get new versions. `update.ps1 s1` rolls back, `update.ps1 -List` shows versions.
 
 Releasing a new version (maintainer): bump `agent.toml`, commit, then `git tag s2 && git push github main --tags`.
+
+## macOS auto-setup
+
+Download `mac/ASEM-Setup.command`, right-click it → Open (first time only, macOS blocks downloads), or in Terminal:
+
+```
+bash -c "$(curl -fsSL https://raw.githubusercontent.com/KuuminKochi/asem-arc/main/mac/setup.sh)"
+```
+
+Installs Homebrew, Git, Docker Desktop, pulls the image, clones to `~/asem-arc` and puts **Update ASEM bot** on the Desktop. `mac/update.sh s1` rolls back, `--list` shows versions.
