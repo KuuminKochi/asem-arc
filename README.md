@@ -48,12 +48,10 @@ Repo: `https://github.com/KuuminKochi/asem-arc.git` (GitHub, public). Clone with
 
 ## Windows auto-setup
 
-One line in PowerShell installs Git + Docker, pulls the simulator image, clones this repo and checks out the newest S-version:
+Double-click `windows\ASEM-Setup.bat` (or download just that file from GitHub). It installs Git + Docker, pulls the simulator image, clones this repo and checks out the newest S-version:
 
-```
-irm https://raw.githubusercontent.com/KuuminKochi/asem-arc/main/windows/setup.ps1 | iex
-```
+Or the same thing in PowerShell: `irm https://raw.githubusercontent.com/KuuminKochi/asem-arc/main/windows/setup.ps1 | iex`
 
-Afterwards, double-click **Update ASEM bot** on the Desktop (or run `windows\update.ps1`) to get new versions. `update.ps1 s1` rolls back, `update.ps1 -List` shows versions.
+Afterwards, double-click **Update ASEM bot** on the Desktop (or `windows\ASEM-Update.bat`) to get new versions. `update.ps1 s1` rolls back, `update.ps1 -List` shows versions.
 
 Releasing a new version (maintainer): bump `agent.toml`, commit, then `git tag s2 && git push github main --tags`.
