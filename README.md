@@ -45,3 +45,15 @@ Two things must be ready before 2 Dec, on every laptop that will run the robot:
 
 Repo: `https://github.com/KuuminKochi/asem-arc.git` (GitHub, public). Clone with
 `git clone https://github.com/KuuminKochi/asem-arc.git`.
+
+## Windows auto-setup
+
+One line in PowerShell installs Git + Docker, pulls the simulator image, clones this repo and checks out the newest S-version:
+
+```
+irm https://raw.githubusercontent.com/KuuminKochi/asem-arc/main/windows/setup.ps1 | iex
+```
+
+Afterwards, double-click **Update ASEM bot** on the Desktop (or run `windows\update.ps1`) to get new versions. `update.ps1 s1` rolls back, `update.ps1 -List` shows versions.
+
+Releasing a new version (maintainer): bump `agent.toml`, commit, then `git tag s2 && git push github main --tags`.
