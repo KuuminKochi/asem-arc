@@ -3,7 +3,7 @@
 #   update.ps1 s1         -> that exact version (roll back)
 #   update.ps1 -List      -> just list versions
 param([string]$Version, [switch]$List)
-$ErrorActionPreference = 'Stop'
+$ErrorActionPreference = 'Continue'
 $Dir = Split-Path -Parent $PSScriptRoot
 Set-Location $Dir
 
@@ -12,7 +12,7 @@ if ($LASTEXITCODE -ne 0) { throw 'Could not reach GitHub. Check the internet and
 
 $tags = git tag --list 's[0-9]*' | Sort-Object { [int]($_ -replace '^s(\d+).*','$1') }
 if (-not $tags) { throw 'No S-versions published yet.' }
-$current = (git describe --tags --exact-match 2>$null)
+$current = (git tag --points-at HEAD --list "s[0-9]*" | Select-Object -First 1)
 
 if ($List) {
   $tags | ForEach-Object { if ($_ -eq $current) { "$_  <- installed" } else { $_ } }
@@ -29,7 +29,7 @@ if (git status --porcelain) {
   git stash push -u -m $stash | Out-Null
   Write-Host "Local edits stashed as '$stash' (git stash list)." -ForegroundColor Yellow
 }
-git checkout -q $target
+git checkout -q $target 2>$null
 if ($LASTEXITCODE -ne 0) { throw "Checkout of $target failed." }
 
 $ver = (Select-String -Path agent.toml -Pattern '^version\s*=\s*"(.*)"').Matches.Groups[1].Value

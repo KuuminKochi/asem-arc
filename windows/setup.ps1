@@ -2,7 +2,7 @@
 # Run in PowerShell:  irm https://raw.githubusercontent.com/KuuminKochi/asem-arc/main/windows/setup.ps1 | iex
 # Installs Git + Docker Desktop, pulls the simulator image, clones the repo, checks out the latest S-version,
 # and puts an "Update ASEM bot" shortcut on the Desktop.
-$ErrorActionPreference = 'Stop'
+$ErrorActionPreference = 'Continue'
 $Repo  = 'https://github.com/KuuminKochi/asem-arc.git'
 $Dir   = Join-Path $env:USERPROFILE 'asem-arc'
 $Image = 'virtual-robot:0.9.10-alpha-humble'
